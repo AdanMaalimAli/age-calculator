@@ -1,0 +1,102 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f4">
+  <title>Age Calculator — Find your exact age</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{color-scheme:light;--ink:#202b26;--muted:#777d77;--green:#416b52;--green-dark:#345740;--mint:#e8efe7;--line:#e9e8e1;--paper:#fff;--bg:#f8f7f4;--coral:#db8368;--shadow:0 20px 60px rgba(42,52,43,.08)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;display:flex;flex-direction:column}.site-header{max-width:1120px;width:calc(100% - 64px);margin:0 auto;height:90px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-family:Manrope,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.5px}.brand-mark{width:36px;height:36px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:white}.brand-mark svg{width:21px}.header-note{font-size:13px;color:var(--muted)}main{width:100%;flex:1;display:grid;place-items:center;padding:42px 24px 68px}.layout{max-width:1000px;width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:72px}.intro{padding:12px 0 30px}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#edf1e9;color:var(--green-dark);font-size:11px;text-transform:uppercase;letter-spacing:1.45px;font-weight:700;padding:9px 13px;border-radius:99px}.eyebrow span{width:7px;height:7px;border-radius:50%;background:#78a27f}.intro h1{font-family:Manrope,sans-serif;font-size:clamp(42px,5.4vw,66px);line-height:1.08;letter-spacing:-3.5px;font-weight:700;margin:22px 0 19px;max-width:490px}.intro h1 em{font-style:normal;color:var(--green)}.intro-copy{font-size:16px;line-height:1.75;color:var(--muted);max-width:410px;margin:0}.mini-note{display:flex;align-items:center;gap:12px;margin-top:42px;font-size:13px;color:#68736a}.mini-icon{display:grid;place-items:center;width:37px;height:37px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--green)}.mini-icon svg{width:18px}.card{background:var(--paper);border:1px solid rgba(40,56,43,.06);border-radius:22px;padding:34px;box-shadow:var(--shadow)}.card-heading{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}.card-heading h2{font-family:Manrope,sans-serif;font-size:21px;letter-spacing:-.6px;margin:0 0 5px}.card-heading p{font-size:13px;color:var(--muted);margin:0}.calendar-badge{width:43px;height:43px;border-radius:14px;background:var(--mint);color:var(--green);display:grid;place-items:center}.calendar-badge svg{width:21px}.fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.field label{display:block;color:#515a53;font-size:12px;font-weight:600;margin-bottom:9px}.field select{appearance:none;width:100%;height:49px;border:1px solid var(--line);border-radius:10px;padding:0 32px 0 12px;background-color:#fff;color:var(--ink);font:500 13px 'DM Sans',sans-serif;outline:none;transition:border .2s,box-shadow .2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23777d77' stroke-width='1.5'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}.field select:focus{border-color:#78977f;box-shadow:0 0 0 3px rgba(65,107,82,.11)}.error{min-height:20px;margin:9px 0 -3px;color:#b45342;font-size:12px}.calculate{width:100%;height:51px;border:0;border-radius:11px;background:var(--green);color:#fff;font:700 14px 'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .2s,transform .2s}.calculate:hover{background:var(--green-dark);transform:translateY(-1px)}.calculate:focus-visible{outline:3px solid #9fbea4;outline-offset:3px}.calculate svg{width:17px}.divider{height:1px;background:var(--line);margin:26px 0 21px}.result-label{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#858a83;font-weight:700;margin-bottom:14px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.result-box{background:#f8f8f5;border:1px solid #efeee8;border-radius:12px;text-align:center;padding:15px 7px 12px;transition:background .25s}.result-box .number{display:block;font:800 30px Manrope,sans-serif;letter-spacing:-1.5px;color:var(--green)}.result-box .unit{font-size:11px;color:#777d77;margin-top:1px}.result-caption{font-size:12px;line-height:1.5;color:var(--muted);text-align:center;min-height:18px;margin:14px 0 0}.card.calculated .result-box{background:#f1f5ef;border-color:#e7ede4}.site-footer{max-width:1120px;width:calc(100% - 64px);margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 0 26px;border-top:1px solid #e9e8e1;color:#959990;font-size:11px}.footer-right{display:flex;align-items:center;gap:7px}.footer-right span{color:var(--coral)}
+    @media(max-width:760px){.site-header,.site-footer{width:calc(100% - 40px)}.site-header{height:72px}.header-note{font-size:12px}.layout{max-width:500px;grid-template-columns:1fr;gap:30px}.intro{padding:8px 0 0}.intro h1{font-size:48px;letter-spacing:-2.8px;max-width:420px;margin:17px 0 13px}.intro-copy{font-size:14px;max-width:420px}.mini-note{display:none}main{padding:36px 20px 48px}.card{padding:26px}.site-footer{padding-top:17px}.footer-right{display:none}}
+    @media(max-width:390px){.fields{gap:8px}.field select{padding-left:9px;padding-right:25px;font-size:12px}.intro h1{font-size:42px}.card{padding:22px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Daymark home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="3"/><path d="M8 3v5m8-5v5M4 10h16m-9 4h.01M15 14h.01M9 18h.01"/></svg></span>daymark</a>
+    <span class="header-note">A little perspective, in numbers.</span>
+  </header>
+  <main>
+    <div class="layout">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span></span> Your time, beautifully counted</div>
+        <h1 id="page-title">Every year has a <em>story.</em></h1>
+        <p class="intro-copy">Find out exactly how long you’ve been here. Just choose your date of birth and we’ll do the counting.</p>
+        <div class="mini-note"><span class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2m0 14v2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M3 12h2m14 0h2M5.64 18.36l1.42-1.42m9.88-9.88 1.42-1.42"/><circle cx="12" cy="12" r="4"/></svg></span>Just a simple reminder: you’re right on time.</div>
+      </section>
+      <section class="card" id="calculator" aria-labelledby="card-title">
+        <div class="card-heading"><div><h2 id="card-title">Your age, at a glance</h2><p>When is your birthday?</p></div><span class="calendar-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7.5 3.5v4m9-4v4m-13 2h17M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg></span></div>
+        <form id="age-form" novalidate>
+          <div class="fields">
+            <div class="field"><label for="day">Day</label><select id="day" name="day" required aria-label="Birth day"><option value="" selected>DD</option></select></div>
+            <div class="field"><label for="month">Month</label><select id="month" name="month" required><option value="" selected>Month</option></select></div>
+            <div class="field"><label for="year">Year</label><select id="year" name="year" required><option value="" selected>YYYY</option></select></div>
+          </div>
+          <p class="error" id="error" role="alert" aria-live="polite"></p>
+          <button class="calculate" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>Calculate my age</button>
+        </form>
+        <div class="divider"></div>
+        <div class="result-label">Your time so far</div>
+        <div class="result-grid" aria-live="polite" aria-atomic="true">
+          <div class="result-box"><span class="number" id="years">—</span><div class="unit">years</div></div>
+          <div class="result-box"><span class="number" id="months">—</span><div class="unit">months</div></div>
+          <div class="result-box"><span class="number" id="days">—</span><div class="unit">days</div></div>
+        </div>
+        <p class="result-caption" id="caption">Your story is still unfolding.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><span>© <span id="year-now"></span> Daymark</span><span class="footer-right">Made for every chapter <span>✳</span></span></footer>
+  <script>
+    (() => {
+      const form = document.getElementById('age-form');
+      const daySelect = document.getElementById('day');
+      const monthSelect = document.getElementById('month');
+      const yearSelect = document.getElementById('year');
+      const error = document.getElementById('error');
+      const card = document.getElementById('calculator');
+      const now = new Date();
+      const monthsNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      monthsNames.forEach((name, index) => { const option = document.createElement('option'); option.value = String(index + 1); option.textContent = name; monthSelect.append(option); });
+      for (let year = now.getFullYear(); year >= 1900; year--) { const option = document.createElement('option'); option.value = String(year); option.textContent = year; yearSelect.append(option); }
+      function updateDays() {
+        const previous = daySelect.value;
+        const month = Number(monthSelect.value);
+        const year = Number(yearSelect.value) || now.getFullYear();
+        const limit = month ? new Date(year, month, 0).getDate() : 31;
+        daySelect.replaceChildren(new Option('DD', ''));
+        for (let day = 1; day <= limit; day++) daySelect.append(new Option(String(day).padStart(2, '0'), String(day)));
+        if (previous && Number(previous) <= limit) daySelect.value = previous;
+      }
+      monthSelect.addEventListener('change', updateDays);
+      yearSelect.addEventListener('change', updateDays);
+      document.getElementById('year-now').textContent = now.getFullYear();
+      form.addEventListener('submit', (event) => {
+        event.preventDefault(); error.textContent = '';
+        const day = Number(daySelect.value), month = Number(monthSelect.value), year = Number(yearSelect.value);
+        if (!day || !month || !year) { error.textContent = 'Please choose your day, month, and year of birth.'; return; }
+        const today = new Date(); today.setHours(0,0,0,0);
+        const birth = new Date(year, month - 1, day);
+        if (birth.getFullYear() !== year || birth.getMonth() !== month - 1 || birth.getDate() !== day) { error.textContent = 'That date isn’t on the calendar. Please check it and try again.'; return; }
+        if (birth > today) { error.textContent = 'Your birthday can’t be in the future.'; return; }
+        let years = today.getFullYear() - year;
+        let months = today.getMonth() - (month - 1);
+        let days = today.getDate() - day;
+        if (days < 0) { months--; const previousMonth = new Date(today.getFullYear(), today.getMonth(), 0); days += previousMonth.getDate(); }
+        if (months < 0) { years--; months += 12; }
+        document.getElementById('years').textContent = years;
+        document.getElementById('months').textContent = months;
+        document.getElementById('days').textContent = days;
+        const birthdayPassed = (today.getMonth() > month - 1) || (today.getMonth() === month - 1 && today.getDate() >= day);
+        const nextBirthday = new Date(today.getFullYear() + (birthdayPassed ? 1 : 0), month - 1, day);
+        const daysUntil = Math.round((nextBirthday - today) / 86400000);
+        document.getElementById('caption').textContent = daysUntil === 0 ? 'And today is your birthday. Make it count!' : `Your next birthday is in ${daysUntil} ${daysUntil === 1 ? 'day' : 'days'}.`;
+        card.classList.add('calculated');
+      });
+    })();
+  </script>
+</body>
+</html>
